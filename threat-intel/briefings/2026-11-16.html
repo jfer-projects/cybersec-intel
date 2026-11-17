@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>⚠️ Threat Intelligence Briefing — November 16, 2026</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚠️</text></svg>">
+  <meta name="description" content="Threat briefing for November 16, 2026 — N-able N-central zero-days exploited; Outlook NTLM zero-day CVE-2026-124194; Barracuda ESG chain; OpenSSH SSHole; ConnectWise cloud backup breach."/>
+  <meta property="og:title" content="Threat Intelligence Briefing — November 16, 2026"/>
+  <meta property="og:description" content="N-able N-central Able2Shell zero-days exploited within hours; Microsoft patches exploited Outlook zero-day; Barracuda ESG and OpenSSH added to KEV"/>
+  <meta property="og:url" content="https://jfer-projects.github.io/cybersec-intel/threat-intel/briefings/2026-11-16.html"/>
+  <meta property="og:type" content="article"/>
+  <style>
+    html { scroll-behavior: smooth; }
+    @media print {
+      nav { display: none !important; }
+      body { background: #fff !important; font-size: 12px; }
+      a[href^="http"]:after { content: " (" attr(href) ")"; font-size: 9px; color: #666; }
+    }
+  </style>
+</head>
+<body style="margin:0;padding:0;background:#f1f5f9;
+             font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;">
+
+  <!-- STICKY NAV -->
+  <nav style="position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid #e2e8f0;
+              padding:9px 24px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;
+              box-shadow:0 1px 4px rgba(0,0,0,.06);">
+    <a href="../../index.html" style="background:#0f172a;color:#fff;padding:5px 14px;border-radius:20px;
+       font-size:12px;font-weight:700;text-decoration:none;margin-right:2px;">🏠 Home</a>
+    <a href="../index.html" style="background:#1e3a5f;color:#fff;padding:5px 14px;border-radius:20px;
+       font-size:12px;font-weight:700;text-decoration:none;margin-right:6px;">← All Briefings</a>
+    <a href="#summary"     style="background:#f1f5f9;color:#475569;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600;text-decoration:none;">📋 Summary</a>
+    <a href="#msp" style="background:#f1f5f9;color:#475569;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600;text-decoration:none;">🧰 MSP Tooling</a><a href="#kev" style="background:#f1f5f9;color:#475569;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600;text-decoration:none;">🔴 Exploited</a>
+    <a href="#apt" style="background:#f1f5f9;color:#475569;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600;text-decoration:none;">🕵️ APT</a>
+    <span style="flex:1;"></span>
+    <button onclick="window.print()" style="background:#dc2626;color:#fff;border:none;padding:6px 16px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;transition:background 0.15s;">📄 Export to PDF</button>
+  </nav>
+
+
+    <div style="background:linear-gradient(135deg,#7f1d1d 0%,#dc2626 100%);padding:32px 36px 28px;color:#fff;">
+    <div style="max-width:820px;margin:0 auto;">
+      <h1 style="margin:0 0 8px;font-size:26px;font-weight:700;letter-spacing:-0.5px;">⚠️ Threat Intelligence Briefing</h1>
+      <div style="font-size:15px;opacity:.85;">November 16, 2026 · Week of November 10 – November 16</div>
+      <div style="margin-top:18px;display:flex;gap:24px;flex-wrap:wrap;">
+        <div style="background:rgba(255,255,255,0.12);border-radius:6px;padding:8px 16px;font-size:13px;">🔴 <strong>4</strong> critical items — N-able N-central exploited; Outlook, Barracuda ESG and OpenSSH in KEV</div>
+        <div style="background:rgba(255,255,255,0.12);border-radius:6px;padding:8px 16px;font-size:13px;">🎯 Focus: MSP Management Platforms Under Direct Attack</div></div>
+    </div>
+  </div>
+
+  <div style="max-width:860px;margin:0 auto;padding:28px 16px;">
+    <div id="summary" style="background:#fef2f2;border-radius:12px;padding:24px 28px;margin-bottom:0;border-left:5px solid #dc2626;">
+      <h2 style="margin:0 0 16px;font-size:16px;font-weight:700;color:#7f1d1d;">📋 This Week's Threat Summary</h2>
+      <p style="margin:0 0 10px;font-size:13px;color:#475569;line-height:1.6;"><strong>Critical development:</strong> Publicly dumped N-able N-central zero-days ("Able2Shell", then "4EverAble2Shell") were exploited within hours of the November 12 PoC, with at least 21 production servers compromised—some already on the November 10 hotfix. Combined with the ConnectWise cloud backup breach (October 22, attributed to China-aligned Storm-0940), MSP platforms are the week's defining risk.</p>
+      <p style="margin:0;font-size:13px;color:#475569;line-height:1.6;">Also: Microsoft patched exploited Outlook NTLM leak CVE-2026-124194 in a 1,000+ CVE Patch Tuesday; Barracuda ESG chain, OpenSSH "SSHole", Cisco BroadWorks and a Chrome zero-day joined KEV; the FBI disrupted DPRK BlueNoroff's deepfake-meeting operation. No verifiable new ransomware-group developments this week.</p>
+    </div>
+
+    <div id="msp" style="margin-top:32px;margin-bottom:32px;">
+      <div style="padding:14px 18px;background:#fee2e2;border-radius:8px;border-left:5px solid #b91c1c;margin-bottom:14px;">
+        <h2 style="margin:0;font-size:17px;color:#b91c1c;font-weight:700;">🧰 MSP Tooling Under Attack</h2>
+      </div>
+      <div style="padding:16px 18px;background:#fff;border-radius:8px;border-left:4px solid #b91c1c;box-shadow:0 1px 3px rgba(0,0,0,0.06);margin-bottom:12px;">
+        <div style="font-weight:600;font-size:14px;color:#1e3a5f;line-height:1.4;margin-bottom:8px;">🆕 N-able N-central "Able2Shell" zero-days: hosted service taken offline, exploitation chain live within hours of PoC</div>
+        <div style="font-size:13px;color:#475569;line-height:1.6;">On November 8 researcher Ben (also reported as Sean) Bales published a batch of N-central zero-days on GitHub ("Able2Shell"), saying N-able had left earlier reports on another product unpatched. N-able took hosted N-central offline November 9, told self-hosted customers to take servers down, and released <strong>N-central 2026.4 HF2</strong> on November 10 fixing CVE-2026-125883 (XXE), CVE-2026-125878 (OGNL injection), CVE-2026-125879 (local privesc to root via syslog-ng config), CVE-2026-125880 (stored XSS), CVE-2026-125881 (SSRF), CVE-2026-125882 (RCE via upload path traversal) and CVE-2026-91000 (insecure IPC privesc). On November 12 Bales released "<strong>4EverAble2Shell</strong>" (unauthenticated root on N-central, chaining Apache Axis CVE-2026-90436 with a new privesc; works against HF2 when the Legacy API is enabled) and "<strong>Agent2Shell</strong>" (SYSTEM on the Windows agent). Huntback reports at least 21 compromised production N-central servers (19 on the patched 2026.4.1.26 build) across the US, Canada, UK, Germany, France, Sweden and South Africa, with an XMRig miner payload; Previdian logged probing from 157.20.241[.]16. N-able initially reported no evidence of customer compromise, disabled its Intune integration and is urging on-prem customers to confirm Legacy API is off. Shadowserver saw exposed servers fall from 1,338 to about 148. Not yet in CISA KEV as of this writing.</div>
+        <div style="margin-top:10px;font-size:13px;color:#475569;line-height:1.6;"><strong>PORTFOLIO IMPACT:</strong> Highest-priority item for our MSP partners: a compromised RMM is a direct path to SYSTEM on every managed endpoint. Partners on N-central should apply HF2, verify Legacy API is disabled, remove internet exposure of the console, and hunt for new admin accounts and miner processes. Our EDR/MDR should treat N-central/agent-spawned shells and unexpected XMRig on managed hosts as high-severity detections; consider a partner advisory and threat-hunt package this week. Details are still moving—verify against N-able's advisory before customer communications.</div>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;"><span style="background:#fee2e2;color:#b91c1c;font-size:11px;font-weight:600;padding:3px 9px;border-radius:12px;">🔴 Exploited</span><span style="background:#dcfce7;color:#166534;font-size:11px;font-weight:600;padding:3px 9px;border-radius:12px;">🟢 Patch available</span><span style="background:#fef9c3;color:#854d0e;font-size:11px;font-weight:600;padding:3px 9px;border-radius:12px;">🟡 Details evolving</span><span style="background:#fef9c3;color:#854d0e;font-size:11px;font-weight:600;padding:3px 9px;border-radius:12px;">🟡 Some bugs unpatched</span></div>
+        <div style="margin-top:10px;font-size:12px;color:#64748b;">Sources: <a href="https://www.bleepingcomputer.com/news/security/n-able-releases-security-hotfixes-for-zero-day-vulnerabilities" target="_blank" style="color:#1a56db;">BleepingComputer: hotfixes</a> · <a href="https://www.bleepingcomputer.com/news/security/new-n-able-4everable2shell-zero-day-exploited-hours-after-poc-released" target="_blank" style="color:#1a56db;">BleepingComputer: 4EverAble2Shell exploited</a> · <a href="https://techcrunch.com/2026/11/10/n-able-takes-its-remote-access-service-offline-after-researcher-publishes-dozens-of-zero-day-bugs" target="_blank" style="color:#1a56db;">TechCrunch</a></div>
+      </div>
+      <div style="padding:16px 18px;background:#fff;border-radius:8px;border-left:4px solid #b91c1c;box-shadow:0 1px 3px rgba(0,0,0,0.06);margin-bottom:12px;">
+        <div style="font-weight:600;font-size:14px;color:#1e3a5f;line-height:1.4;margin-bottom:8px;">🆕 Catch-up: China-aligned actor abused ConnectWise cloud backup credentials to reach ~2,250 organizations</div>
+        <div style="font-size:13px;color:#475569;line-height:1.6;">Reported October 22 and not covered in prior briefings. Microsoft attributes the campaign to a China state-aligned actor it tracks as Storm-0940: application credentials that connect ConnectWise's cloud backup service to customers' Microsoft-hosted environments were stolen and used to sign in as authorized apps and read email and files, at nearly 3,000 sign-in attempts per minute across about 2,250 organizations. TechCrunch reports the operation was accelerated with an open-source AI agent framework. ConnectWise paused the cloud backup service while investigating and restoring it.</div>
+        <div style="margin-top:10px;font-size:13px;color:#475569;line-height:1.6;"><strong>PORTFOLIO IMPACT:</strong> Two major MSP platforms compromised within a month. Partners using ConnectWise backup should rotate/re-consent the app's Entra ID credentials and review sign-in logs for the app. This strengthens the case for MDR coverage of Microsoft 365 / Entra ID OAuth-app abuse and for our own platform's supply-chain assurance messaging.</div>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;"><span style="background:#ede9fe;color:#5b21b6;font-size:11px;font-weight:600;padding:3px 9px;border-radius:12px;">🟣 Nation-state</span><span style="background:#fef9c3;color:#854d0e;font-size:11px;font-weight:600;padding:3px 9px;border-radius:12px;">🟡 Details evolving</span></div>
+        <div style="margin-top:10px;font-size:12px;color:#64748b;">Sources: <a href="https://techcrunch.com/2026/10/22/chinese-hackers-spied-on-thousands-of-companies-after-breaching-it-giant-connectwise/" target="_blank" style="color:#1a56db;">TechCrunch</a></div>
+      </div>
+    </div>
+    <div id="kev" style="margin-top:32px;margin-bottom:32px;">
+      <div style="padding:14px 18px;background:#fee2e2;border-radius:8px;border-left:5px solid #b91c1c;margin-bottom:14px;">
+        <h2 style="margin:0;font-size:17px;color:#b91c1c;font-weight:700;">🔴 Actively Exploited: CISA KEV Additions</h2>
+      </div>
+      <div style="padding:16px 18px;background:#fff;border-radius:8px;border-left:4px solid #b91c1c;box-shadow:0 1px 3px rgba(0,0,0,0.06);margin-bottom:12px;">
+        <div style="font-weight:600;font-size:14px;color:#1e3a5f;line-height:1.4;margin-bottom:8px;">🆕 CVE-2026-124194: Microsoft Outlook NTLMv2 hash leak exploited; November Patch Tuesday fixes 1,000+ CVEs</div>
+        <div style="font-size:13px;color:#475569;line-height:1.6;">Microsoft's November 10 Patch Tuesday again exceeded 1,000 CVEs (outlets report between 1,093 and 1,259 depending on counting). The exploited zero-day is CVE-2026-124194 in Office Outlook, which leaks NTLMv2 hashes when a crafted message is opened (rated about 6.5); CISA added it to KEV on November 10.</div>
+        <div style="margin-top:10px;font-size:13px;color:#475569;line-height:1.6;"><strong>PORTFOLIO IMPACT:</strong> Prioritize the Outlook update across managed fleets; where possible block outbound SMB/NTLM to the internet and enable NTLM auditing. Relay-style credential abuse following hash theft should be a tuned MDR detection.</div>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;"><span style="background:#fee2e2;color:#b91c1c;font-size:11px;font-weight:600;padding:3px 9px;border-radius:12px;">🔴 Exploited (KEV)</span><span style="background:#dcfce7;color:#166534;font-size:11px;font-weight:600;padding:3px 9px;border-radius:12px;">🟢 Patch available</span></div>
+        <div style="margin-top:10px;font-size:12px;color:#64748b;">Sources: <a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-november-2026-patch-tuesday-fixes-1-235-flaws-outlook-zero-day/" target="_blank" style="color:#1a56db;">BleepingComputer</a> · <a href="https://shattered.io/cisa-kev-six-exploited-flaws-barracuda-esg-cisco-broadworks-outlook-nov-10/" target="_blank" style="color:#1a56db;">Shattered (KEV roundup)</a></div>
+      </div>
+      <div style="padding:16px 18px;background:#fff;border-radius:8px;border-left:4px solid #b91c1c;box-shadow:0 1px 3px rgba(0,0,0,0.06);margin-bottom:12px;">
+        <div style="font-weight:600;font-size:14px;color:#1e3a5f;line-height:1.4;margin-bottom:8px;">🆕 Barracuda Email Security Gateway auth-bypass + command-injection chain exploited (CVE-2026-116606, CVE-2026-111560)</div>
+        <div style="font-size:13px;color:#475569;line-height:1.6;">Barracuda reported exploitation "affecting a small number of organizations" on November 9. CVE-2026-116606 (auth bypass, about 9.3) chains with CVE-2026-111560 (OS command injection across ESG and five other products, about 8.6) for root when the admin UI is reachable. Fixes: BNSF-40425 (9.4.017+) or BNSF-40430 (older). Both added to KEV November 10. The same KEV batch added Cisco BroadWorks blind XXE CVE-2026-20320 (exploited against a European telecom per Malbear Labs; Cisco says it lacks direct evidence), Openwave Webtop CVE-2026-111793, and Chrome use-after-free zero-day CVE-2026-125350 (fixed November 9).</div>
+        <div style="margin-top:10px;font-size:13px;color:#475569;line-height:1.6;"><strong>PORTFOLIO IMPACT:</strong> Email gateways are common in SMB stacks; confirm ESG patch status and remove admin UI exposure. Push the Chrome update through EP/patch tooling.</div>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;"><span style="background:#fee2e2;color:#b91c1c;font-size:11px;font-weight:600;padding:3px 9px;border-radius:12px;">🔴 Exploited (KEV)</span><span style="background:#dcfce7;color:#166534;font-size:11px;font-weight:600;padding:3px 9px;border-radius:12px;">🟢 Patch available</span></div>
+        <div style="margin-top:10px;font-size:12px;color:#64748b;">Sources: <a href="https://shattered.io/cisa-kev-six-exploited-flaws-barracuda-esg-cisco-broadworks-outlook-nov-10/" target="_blank" style="color:#1a56db;">Shattered (KEV roundup)</a> · <a href="https://thehackernews.com/2026/11/cisco-broadworks-and-openwave-flaws.html" target="_blank" style="color:#1a56db;">The Hacker News</a></div>
+      </div>
+      <div style="padding:16px 18px;background:#fff;border-radius:8px;border-left:4px solid #b91c1c;box-shadow:0 1px 3px rgba(0,0,0,0.06);margin-bottom:12px;">
+        <div style="font-weight:600;font-size:14px;color:#1e3a5f;line-height:1.4;margin-bottom:8px;">🆕 OpenSSH "SSHole" CVE-2026-123158 plus FreeSWITCH, GPUStack and IBM Aspera Faspex added to KEV (November 9)</div>
+        <div style="font-size:13px;color:#475569;line-height:1.6;">CISA added four exploited flaws on November 9: OpenSSH on Linux auth bypass CVE-2026-123158 "SSHole" (CVSS 8.1, fixed in 10.6p2; exploitation attempts since November 6 and confirmed post-exploitation from six IPs per GreyNoise), SignalWire FreeSWITCH code injection CVE-2026-116779 (9.8), GPUStack improper authentication CVE-2026-102895 (9.8) and IBM Aspera Faspex incorrect authorization CVE-2026-123218 (9.8).</div>
+        <div style="margin-top:10px;font-size:13px;color:#475569;line-height:1.6;"><strong>PORTFOLIO IMPACT:</strong> SSHole affects Linux servers and appliances MSPs manage everywhere; inventory internet-facing SSH, update to 10.6p2 or vendor builds, and restrict SSH to management networks. Linux EDR coverage gaps become visible here.</div>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;"><span style="background:#fee2e2;color:#b91c1c;font-size:11px;font-weight:600;padding:3px 9px;border-radius:12px;">🔴 Exploited (KEV)</span><span style="background:#dcfce7;color:#166534;font-size:11px;font-weight:600;padding:3px 9px;border-radius:12px;">🟢 Patch available</span></div>
+        <div style="margin-top:10px;font-size:12px;color:#64748b;">Sources: <a href="https://thehackernews.com/2026/11/cisa-warns-of-active-exploitation-of.html" target="_blank" style="color:#1a56db;">The Hacker News</a></div>
+      </div>
+    </div>
+    <div id="apt" style="margin-top:32px;margin-bottom:32px;">
+      <div style="padding:14px 18px;background:#ede9fe;border-radius:8px;border-left:5px solid #5b21b6;margin-bottom:14px;">
+        <h2 style="margin:0;font-size:17px;color:#5b21b6;font-weight:700;">🕵️ Nation-State Activity</h2>
+      </div>
+      <div style="padding:16px 18px;background:#fff;border-radius:8px;border-left:4px solid #5b21b6;box-shadow:0 1px 3px rgba(0,0,0,0.06);margin-bottom:12px;">
+        <div style="font-weight:600;font-size:14px;color:#1e3a5f;line-height:1.4;margin-bottom:8px;">🆕 BlueNoroff (DPRK) deepfake-meeting campaign: FBI disrupts infrastructure as targets reach 677</div>
+        <div style="font-size:13px;color:#475569;line-height:1.6;">The FBI announced action against BlueNoroff infrastructure with research support from Arctic Wolf Labs. The group targets founders and senior executives in crypto, Web3, fintech and VC with fake video meetings; targets grew from about 400 in April to 677 in 58 countries, with 40 confirmed AI-faked videos built from stolen webcam footage and 73 newly documented domains.</div>
+        <div style="margin-top:10px;font-size:13px;color:#475569;line-height:1.6;"><strong>PORTFOLIO IMPACT:</strong> Deepfake video lures are now operational, not theoretical. Add "verify the person on the call" scenarios to SAT content and push the 73 domains into BrightCloud/DNS blocklists once IOCs are published.</div>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;"><span style="background:#ede9fe;color:#5b21b6;font-size:11px;font-weight:600;padding:3px 9px;border-radius:12px;">🟣 Nation-state</span></div>
+        <div style="margin-top:10px;font-size:12px;color:#64748b;">Sources: <a href="https://netzpalaver.de/2026/11/16/fbi-geht-mit-unterstuetzung-von-arctic-wolf-gegen-die-hackergruppe-bluenoroff-vor" target="_blank" style="color:#1a56db;">Netzpalaver (DE)</a></div>
+      </div>
+    </div>
+    <div style="margin-top:32px;padding:22px;background:#fef2f2;border-left:4px solid #dc2626;border-radius:8px;">
+      <h3 style="margin:0 0 12px;font-size:14px;color:#dc2626;font-weight:700;">📌 Strategic Context</h3>
+      <p style="margin:0;font-size:13px;color:#475569;line-height:1.6;">The perimeter-appliance pattern of recent weeks has extended into the MSP control plane itself: RMM and backup platforms grant attackers privileged, trusted access to every downstream SMB. For our MSP-first portfolio this is both a duty-of-care moment (partner advisories, hunt guidance, detections for RMM-spawned abuse) and a positioning moment for MDR and for the security of our own management platform. Several details (exploit scope, KEV status for N-central, Patch Tuesday totals) are still settling—verify before external use.</p>
+    </div>
+  </div>
+
+  <footer style="background:#f8fafc;border-top:1px solid #e2e8f0;padding:20px 32px;text-align:center;font-size:12px;color:#64748b;">
+    Cybersecurity Intel Hub · Internal Use Only · Ferrick Product Management Team<br/>
+    <a href="https://jfer-projects.github.io/cybersec-intel" style="color:#94a3b8;text-decoration:none;">jfer-projects.github.io/cybersec-intel</a>
+  </footer>
+
+</body>
+</html>

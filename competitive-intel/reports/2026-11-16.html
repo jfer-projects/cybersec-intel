@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>🔐 Competitive Intel — Monday, November 16, 2026</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>">
+  <meta name="description" content="Competitive intelligence report for November 16, 2026 — CrowdStrike buys Fiddler and Dreadnode and ships AI Kill Switch; Infoblox vendor breach and Australia realm; Arctic Wolf Labs aids FBI BlueNoroff action."/>
+  <meta property="og:title" content="Competitive Intel — November 16, 2026"/>
+  <meta property="og:description" content="CrowdStrike doubles down on AI-agent security via two acquisitions; Infoblox confirms third-party breach; Arctic Wolf Labs supports FBI action against BlueNoroff"/>
+  <meta property="og:url" content="https://jfer-projects.github.io/cybersec-intel/competitive-intel/reports/2026-11-16.html"/>
+  <meta property="og:type" content="article"/>
+  <style>
+    html { scroll-behavior: smooth; }
+    @media print {
+      nav { display: none !important; }
+      body { background: #fff !important; font-size: 12px; }
+      a[href^="http"]:after { content: " (" attr(href) ")"; font-size: 9px; color: #666; }
+    }
+  </style>
+</head>
+<body style="margin:0;padding:0;background:#f1f5f9;
+             font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;">
+
+  <!-- STICKY NAV -->
+  <nav style="position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid #e2e8f0;
+              padding:9px 24px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;
+              box-shadow:0 1px 4px rgba(0,0,0,.06);">
+    <a href="../../index.html" style="background:#0f172a;color:#fff;padding:5px 14px;border-radius:20px;
+       font-size:12px;font-weight:700;text-decoration:none;margin-right:2px;">🏠 Home</a>
+    <a href="../index.html" style="background:#1e3a5f;color:#fff;padding:5px 14px;border-radius:20px;
+       font-size:12px;font-weight:700;text-decoration:none;margin-right:6px;">← All Reports</a>
+    <a href="#takeaways"   style="background:#f1f5f9;color:#475569;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600;text-decoration:none;">⚡ Takeaways</a>
+    <a href="#ep" style="background:#f1f5f9;color:#475569;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600;text-decoration:none;">🛡️🔍 EP / EDR</a><a href="#dns" style="background:#f1f5f9;color:#475569;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600;text-decoration:none;">🌐 DNS</a><a href="#mdr" style="background:#f1f5f9;color:#475569;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600;text-decoration:none;">🎯 MDR</a>
+    <span style="flex:1;"></span>
+    <button onclick="window.print()" style="background:#1a56db;color:#fff;border:none;padding:6px 16px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;transition:background 0.15s;">📄 Export to PDF</button>
+  </nav>
+
+
+  <!-- HEADER -->
+  <div style="background:linear-gradient(135deg,#0f2849 0%,#1a56db 100%);padding:32px 36px 28px;color:#fff;">
+    <div style="max-width:820px;margin:0 auto;">
+      <h1 style="margin:0 0 8px;font-size:26px;font-weight:700;letter-spacing:-0.5px;">🔐 Competitive Intelligence Report</h1>
+      <div style="font-size:15px;opacity:.85;">Monday, November 16, 2026</div>
+      <div style="margin-top:18px;display:flex;gap:24px;flex-wrap:wrap;">
+        <div style="background:rgba(255,255,255,0.12);border-radius:6px;padding:8px 16px;font-size:13px;">📰 <strong>3</strong> new items</div>
+        <div style="background:rgba(255,255,255,0.12);border-radius:6px;padding:8px 16px;font-size:13px;">📦 <strong>3</strong> vendors, <strong>3</strong> product categories</div>
+        <div style="background:rgba(255,255,255,0.12);border-radius:6px;padding:8px 16px;font-size:13px;">🔍 Focus: CrowdStrike Buys an AI-Agent Security Lifecycle; Infoblox Breached via Vendor</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="max-width:860px;margin:0 auto;padding:28px 16px;">
+    <div id="takeaways" style="background:#fff;border-radius:12px;padding:24px 28px;border-left:5px solid #1a56db;box-shadow:0 1px 3px rgba(0,0,0,0.06);">
+      <h2 style="margin:0 0 14px;font-size:16px;font-weight:700;color:#1e3a5f;">⚡ This Week's Key Takeaways</h2>
+      <p style="margin:0 0 10px;font-size:13px;color:#475569;line-height:1.6;">🤖 <strong>CrowdStrike to acquire Fiddler AI and Dreadnode, ships AI Kill Switch</strong> — agent observability (Falcon Observe), automated AI red-teaming, and a policy-driven kill/block for AI agents, all closing/GA in Q4 FY27. IMPACT: AI-agent control on the endpoint is becoming table stakes in EP/EDR; we need an MSP-grade answer.</p>
+      <p style="margin:0 0 10px;font-size:13px;color:#475569;line-height:1.6;">🌐 <strong>Infoblox confirms breach via a compromised data-migration vendor</strong> (products and build pipeline reportedly unaffected) and opens an Australia realm on AWS. IMPACT: competitor under trust scrutiny in DNS deals; data residency keeps rising as a DNS-security criterion.</p>
+      <p style="margin:0 0 10px;font-size:13px;color:#475569;line-height:1.6;">🐺 <strong>Arctic Wolf Labs credited in FBI action against BlueNoroff</strong> (677 targets, AI-deepfake video lures). IMPACT: research-led credibility Arctic Wolf will lean on in MDR sales.</p>
+      <p style="margin:0;font-size:12px;color:#64748b;line-height:1.6;">New material from November 3 – November 16 not previously reported · CrowdStrike items date from November 3–4 but were missed in the last report · Arctic Wolf Aurora MDR Connect (already covered September 21) excluded · SAT/HRM searches returned no verifiable new items · MSP-tooling security events (N-able N-central zero-days, ConnectWise cloud backup breach) are covered in this week's threat briefing.</p>
+    </div>
+
+    <h2 style="margin:32px 0 0;font-size:18px;color:#0f172a;">📊 Intelligence by Product Category</h2>
+    <div id="ep" style="margin-top:32px;">
+<div style="padding:14px 18px;background:#f8fafc;border-radius:8px;border-left:5px solid #1a56db;margin-bottom:14px;"><h2 style="margin:0;font-size:17px;color:#1e3a5f;font-weight:700;">🛡️ Endpoint Protection / 🔍 EDR (1 new item)</h2></div>
+      <div style="padding:16px 18px;background:#fff;border-radius:8px;border-left:4px solid #1a56db;box-shadow:0 1px 3px rgba(0,0,0,0.06);margin-bottom:12px;">
+        <div style="font-weight:600;font-size:14px;color:#1e3a5f;line-height:1.4;margin-bottom:4px;">🆕 CrowdStrike to acquire Fiddler AI and Dreadnode; ships AI Kill Switch in Falcon Guardian</div>
+        <div style="font-size:12px;color:#64748b;margin-bottom:8px;">🏷 CrowdStrike &nbsp;|&nbsp; 📅 November 3–4, 2026 (press releases; not covered in the November 9 report)</div>
+        <div style="font-size:13px;color:#475569;line-height:1.6;">CrowdStrike signed definitive agreements to acquire <strong>Fiddler AI</strong> (AI agent observability, evaluation, traceability and explainability, to be sold as <em>Falcon Observe</em>) and <strong>Dreadnode</strong> (automated AI security testing that runs 100+ attack strategies such as jailbreaks, prompt injection and agent attacks against models, agent loops, apps and MCP servers, mapped to OWASP LLM/Agentic Top 10, MITRE ATLAS and NIST AI RMF). Both deals are predominantly cash plus vesting stock, price undisclosed, expected to close in CrowdStrike's Q4 FY27, with the resulting products targeted for GA the same quarter. Alongside, CrowdStrike made an <strong>AI Kill Switch</strong> available in Falcon Guardian: an admin can terminate a running AI agent (at the gateway today, on the endpoint "soon"), block relaunch by host or host-group policy and cut the agent's network access, all audit-logged. Same-week releases also added Falcon Guardian protection for Anthropic's Claude Cowork, Agentic Adversary Emulation, "Agent Insider Threat" detection with multi-agent investigations GA, and a Saudi Arabia sovereign cloud. <strong>PORTFOLIO ANGLE:</strong> CrowdStrike is buying its way to a full AI-agent security lifecycle (test → observe → contain) on the endpoint agent, building on the Falcon Guardian / AIDR story from October 12. With SentinelOne ADR (October 26) and ESET's AI Security module, "control AI agents on the endpoint" is becoming a standard EP/EDR checkbox. We need a defined MSP-grade position: at minimum, discovery of AI agents/tools on managed endpoints and a policy-driven block/kill action in the EP console.</div>
+        <div style="margin-top:10px;font-size:12px;color:#64748b;">Sources: <a href="https://www.crowdstrike.com/en-us/press-releases/crowdstrike-to-acquire-fiddler-to-deliver-agent-observability/" target="_blank" style="color:#1a56db;">CrowdStrike: Fiddler</a> · <a href="https://www.crowdstrike.com/en-us/press-releases/crowdstrike-to-acquire-dreadnode-advance-ai-trust/" target="_blank" style="color:#1a56db;">CrowdStrike: Dreadnode</a> · <a href="https://www.crowdstrike.com/en-us/press-releases/crowdstrike-introduces-ai-kill-switch-for-ai-safety/" target="_blank" style="color:#1a56db;">CrowdStrike: AI Kill Switch</a> · <a href="https://www.crowdstrike.com/en-us/press-releases/" target="_blank" style="color:#1a56db;">CrowdStrike press room</a></div>
+      </div>
+    </div>
+    <div id="dns" style="margin-top:32px;">
+<div style="padding:14px 18px;background:#f8fafc;border-radius:8px;border-left:5px solid #0891b2;margin-bottom:14px;"><h2 style="margin:0;font-size:17px;color:#1e3a5f;font-weight:700;">🌐 DNS Protection (1 new item)</h2></div>
+      <div style="padding:16px 18px;background:#fff;border-radius:8px;border-left:4px solid #0891b2;box-shadow:0 1px 3px rgba(0,0,0,0.06);margin-bottom:12px;">
+        <div style="font-weight:600;font-size:14px;color:#1e3a5f;line-height:1.4;margin-bottom:4px;">🆕 Infoblox confirms breach via third-party data-migration vendor; launches Australia realm on AWS</div>
+        <div style="font-size:12px;color:#64748b;margin-bottom:8px;">🏷 Infoblox &nbsp;|&nbsp; 📅 November 16, 2026</div>
+        <div style="font-size:13px;color:#475569;line-height:1.6;">Infoblox confirmed unauthorized access to "company information" through a compromised third-party data-migration vendor; TechCrunch's sources say the vendor provides SharePoint migration services and that sensitive customer data was taken (Infoblox has not confirmed scope, customer count or any extortion demand). Infoblox says there is no indication its products, cloud services, software updates or build pipeline were involved, and it has activated incident response with outside experts. The same day, Infoblox launched an <strong>Australia realm</strong> on AWS Sydney, its first in APAC, with Universal DDI and Infoblox Threat Defense available now and Infoblox IQ for DDI/Threat Defense "soon," also listed on AWS Marketplace and pitched against Australia's Scams Prevention Framework Act. <strong>PORTFOLIO ANGLE:</strong> A security-vendor breach invites scrutiny of Infoblox in active deals; position our DNS protection on supply-chain hygiene without overplaying an unconfirmed scope. The regional realm is a reminder that data residency is now a DNS-security buying criterion (compare Quad9's France exit, October 26); confirm where our DNS resolver logs and policy data live per region.</div>
+        <div style="margin-top:10px;font-size:12px;color:#64748b;">Sources: <a href="https://techcrunch.com/2026/11/16/cyber-giant-infoblox-confirms-security-incident-after-hackers-access-company-information/" target="_blank" style="color:#1a56db;">TechCrunch</a> · <a href="https://www.globenewswire.com/news-release/2026/11/16/3404036/0/en/infoblox-launches-australia-realm-on-aws-giving-regulated-organizations-a-local-option-for-ddi-management-and-preemptive-security.html" target="_blank" style="color:#1a56db;">Infoblox / GlobeNewswire</a></div>
+      </div>
+    </div>
+    <div id="mdr" style="margin-top:32px;">
+<div style="padding:14px 18px;background:#f8fafc;border-radius:8px;border-left:5px solid #6d28d9;margin-bottom:14px;"><h2 style="margin:0;font-size:17px;color:#1e3a5f;font-weight:700;">🎯 MDR (1 new item)</h2></div>
+      <div style="padding:16px 18px;background:#fff;border-radius:8px;border-left:4px solid #6d28d9;box-shadow:0 1px 3px rgba(0,0,0,0.06);margin-bottom:12px;">
+        <div style="font-weight:600;font-size:14px;color:#1e3a5f;line-height:1.4;margin-bottom:4px;">🆕 Arctic Wolf Labs supports FBI action against North Korea's BlueNoroff</div>
+        <div style="font-size:12px;color:#64748b;margin-bottom:8px;">🏷 Arctic Wolf &nbsp;|&nbsp; 📅 November 12–16, 2026 (Labs report; FBI action reported November 16)</div>
+        <div style="font-size:13px;color:#475569;line-height:1.6;">The FBI announced action against infrastructure of the DPRK-linked BlueNoroff group, with Arctic Wolf Labs credited for months of support mapping its infrastructure and tactics. Arctic Wolf's follow-up research ("Still in the Meeting: BlueNoroff Six Months On") counts 677 targets in 58 countries (up from about 400 in April), 84% founders or senior executives in crypto, Web3, fintech and VC, 40 confirmed AI-faked videos built from stolen webcam footage, and 73 previously undocumented domains. (Arctic Wolf's Aurora MDR Connect MSP tier, now getting fresh trade coverage, was already covered on September 21 and is not repeated.) <strong>PORTFOLIO ANGLE:</strong> Law-enforcement collaboration is a credibility asset Arctic Wolf will use in MDR deals, alongside its CRN channel award (October 26). Our MDR and BrightCloud teams should surface comparable research and takedown contributions in sales collateral; deepfake meeting lures are also a timely SAT content theme.</div>
+        <div style="margin-top:10px;font-size:12px;color:#64748b;">Sources: <a href="https://netzpalaver.de/2026/11/16/fbi-geht-mit-unterstuetzung-von-arctic-wolf-gegen-die-hackergruppe-bluenoroff-vor" target="_blank" style="color:#1a56db;">Netzpalaver (DE)</a></div>
+      </div>
+    </div>
+    <div style="margin-top:32px;padding:22px;background:#eff6ff;border-left:4px solid #1a56db;border-radius:8px;">
+      <h3 style="margin:0 0 12px;font-size:14px;color:#1a56db;font-weight:700;">📌 Strategic Context</h3>
+      <p style="margin:0;font-size:13px;color:#475569;line-height:1.6;">The AI-agent security race moved from features to M&amp;A: CrowdStrike is assembling test, observe and contain capabilities for AI agents, raising the bar SentinelOne and ESET set in October. Meanwhile, trust in the security supply chain is the week's other theme: Infoblox was breached through a vendor, and (see the threat briefing) MSP platforms N-able and ConnectWise both suffered serious incidents. For an MSP-first portfolio, the opportunity is to pair a pragmatic AI-agent control story in EP/EDR with visible supply-chain assurance in our own platform.</p>
+    </div>
+  </div>
+
+  <footer style="background:#f8fafc;border-top:1px solid #e2e8f0;padding:20px 32px;text-align:center;font-size:12px;color:#64748b;">
+    Cybersecurity Intel Hub · Internal Use Only · Ferrick Product Management Team<br/>
+    <a href="https://jfer-projects.github.io/cybersec-intel" style="color:#94a3b8;text-decoration:none;">jfer-projects.github.io/cybersec-intel</a>
+  </footer>
+
+</body>
+</html>
