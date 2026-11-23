@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>🔐 Competitive Intel — Monday, November 23, 2026</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>">
+  <meta name="description" content="Competitive intelligence report for November 23, 2026 — Microsoft Ignite Perception and Windows endpoint security platform GA; SentinelOne Frost Radar; Huntress agentic platform wave; Sophos NDR; Living Security HRM planner; Kaseya MCP servers."/>
+  <meta property="og:title" content="Competitive Intel — November 23, 2026"/>
+  <meta property="og:description" content="Microsoft Ignite agentic security and Windows endpoint platform GA; Huntress links EDR, ITDR and SAT; Kaseya opens its MSP stack to AI agents via MCP"/>
+  <meta property="og:url" content="https://jfer-projects.github.io/cybersec-intel/competitive-intel/reports/2026-11-23.html"/>
+  <meta property="og:type" content="article"/>
+  <style>
+    html { scroll-behavior: smooth; }
+    @media print {
+      nav { display: none !important; }
+      body { background: #fff !important; font-size: 12px; }
+      a[href^="http"]:after { content: " (" attr(href) ")"; font-size: 9px; color: #666; }
+    }
+  </style>
+</head>
+<body style="margin:0;padding:0;background:#f1f5f9;
+             font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;">
+
+  <!-- STICKY NAV -->
+  <nav style="position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid #e2e8f0;
+              padding:9px 24px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;
+              box-shadow:0 1px 4px rgba(0,0,0,.06);">
+    <a href="../../index.html" style="background:#0f172a;color:#fff;padding:5px 14px;border-radius:20px;
+       font-size:12px;font-weight:700;text-decoration:none;margin-right:2px;">🏠 Home</a>
+    <a href="../index.html" style="background:#1e3a5f;color:#fff;padding:5px 14px;border-radius:20px;
+       font-size:12px;font-weight:700;text-decoration:none;margin-right:6px;">← All Reports</a>
+    <a href="#takeaways" style="background:#f1f5f9;color:#475569;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600;text-decoration:none;">⚡ Takeaways</a><a href="#ep" style="background:#f1f5f9;color:#475569;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600;text-decoration:none;">🛡️🔍 EP / EDR</a><a href="#mdr" style="background:#f1f5f9;color:#475569;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600;text-decoration:none;">🎯 MDR</a><a href="#sat" style="background:#f1f5f9;color:#475569;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600;text-decoration:none;">🎓 SAT / HRM</a><a href="#msp" style="background:#f1f5f9;color:#475569;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600;text-decoration:none;">🧰 MSP Platforms</a>
+    <span style="flex:1;"></span>
+    <button onclick="window.print()" style="background:#1a56db;color:#fff;border:none;padding:6px 16px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;transition:background 0.15s;">📄 Export to PDF</button>
+  </nav>
+
+
+  <!-- HEADER -->
+  <div style="background:linear-gradient(135deg,#0f2849 0%,#1a56db 100%);padding:32px 36px 28px;color:#fff;">
+    <div style="max-width:820px;margin:0 auto;">
+      <h1 style="margin:0 0 8px;font-size:26px;font-weight:700;letter-spacing:-0.5px;">🔐 Competitive Intelligence Report</h1>
+      <div style="font-size:15px;opacity:.85;">Monday, November 23, 2026</div>
+      <div style="margin-top:18px;display:flex;gap:24px;flex-wrap:wrap;">
+        <div style="background:rgba(255,255,255,0.12);border-radius:6px;padding:8px 16px;font-size:13px;">📰 <strong>6</strong> new items</div>
+        <div style="background:rgba(255,255,255,0.12);border-radius:6px;padding:8px 16px;font-size:13px;">📦 <strong>6</strong> vendors, <strong>4</strong> categories</div>
+        <div style="background:rgba(255,255,255,0.12);border-radius:6px;padding:8px 16px;font-size:13px;">🔍 Focus: Microsoft Ignite and the MSP Platform Race to Agentic</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="max-width:860px;margin:0 auto;padding:28px 16px;">
+    <div id="takeaways" style="background:#fff;border-radius:12px;padding:24px 28px;border-left:5px solid #1a56db;box-shadow:0 1px 3px rgba(0,0,0,0.06);">
+      <h2 style="margin:0 0 14px;font-size:16px;font-weight:700;color:#1e3a5f;">⚡ This Week's Key Takeaways</h2>
+      <p style="margin:0 0 10px;font-size:13px;color:#475569;line-height:1.6;">🪟 <strong>Microsoft makes the Windows endpoint security platform GA and ships Perception agents plus SIEM inside Defender (E5/E7).</strong> IMPACT: an engineering checkpoint for our EP agent (less kernel reliance) and more bundling pressure upmarket; still nothing new for Business Premium/SMB.</p>
+      <p style="margin:0 0 10px;font-size:13px;color:#475569;line-height:1.6;">🦉 <strong>Huntress ties EDR, ITDR and SAT together for MSPs</strong> (remote-ransomware disruption GA Nov 30, cross-tenant M365 blocking, EDR-triggered training). IMPACT: our closest MSP rival is selling the integrated portfolio story we should own.</p>
+      <p style="margin:0 0 10px;font-size:13px;color:#475569;line-height:1.6;">🤖 <strong>Kaseya opens Autotask, Datto RMM and IT Glue to AI agents with first-party MCP servers.</strong> IMPACT: MSPs will expect security consoles to be agent-accessible too; an MCP interface for our products is worth scoping.</p>
+      <p style="margin:0;font-size:12px;color:#64748b;line-height:1.6;">New material from November 4 – November 23 not previously reported · Huntress (Nov 5) and Sophos (Nov 4) items predate the last report but were missed · Older items surfaced by search and excluded as stale: KnowBe4 2026 momentum (Oct 21), Arctic Wolf IDC MarketScape (Jul 23), CrowdStrike Europe alliances hire (Nov 2), Forrester HRM Landscape (Oct 26), Proofpoint M365 investigations (Sep 10) · DNS protection: no verifiable new competitor moves this week · MSP-tooling security events (ConnectWise ScreenConnect extension compromise, N-central HF3/HF4) are covered in this week's threat briefing.</p>
+    </div>
+
+    <h2 style="margin:32px 0 0;font-size:18px;color:#0f172a;">📊 Intelligence by Product Category</h2>
+    <div id="ep" style="margin-top:32px;">
+<div style="padding:14px 18px;background:#f8fafc;border-radius:8px;border-left:5px solid #1a56db;margin-bottom:14px;"><h2 style="margin:0;font-size:17px;color:#1e3a5f;font-weight:700;">🛡️ Endpoint Protection / 🔍 EDR (2 new items)</h2></div>
+      <div style="padding:16px 18px;background:#fff;border-radius:8px;border-left:4px solid #1a56db;box-shadow:0 1px 3px rgba(0,0,0,0.06);margin-bottom:12px;">
+        <div style="font-weight:600;font-size:14px;color:#1e3a5f;line-height:1.4;margin-bottom:4px;">🆕 Microsoft Ignite 2026: Perception agentic security GA, ISOC in Defender GA, and a Windows endpoint security platform that reduces kernel-driver reliance</div>
+        <div style="font-size:12px;color:#64748b;margin-bottom:8px;">🏷 Microsoft &nbsp;|&nbsp; 📅 November 17, 2026 (Ignite)</div>
+        <div style="font-size:13px;color:#475569;line-height:1.6;">Microsoft made <strong>Microsoft Perception</strong> generally available: an orchestration layer that runs red-, blue- and green-team AI agents from playbooks. GA blue-team agents cover Alert Triage, Attack Investigation, Detection Authoring and Threat Intelligence, plus a Recon Agent and a Posture Prioritization Agent; a Web App Pen Test Agent, Risk Reduction Agent and "Vulnerability Shielding" are in preview. <strong>ISOC in Defender</strong> is GA for core capabilities: eligible Defender Suite, Microsoft 365 E5 and E7 customers get Sentinel SIEM features inside Defender, 90-day default data retention, 500+ connectors, reduced ingestion rates and a built-in data lake (full SIEM breadth in preview). Agent discovery now covers 60 local AI-agent types. Separately, the Windows team made the <strong>Windows endpoint security platform</strong> GA on Windows 11, letting security vendors run with less reliance on kernel drivers, and previewed a "Windows baseline protection" attested state (Secure Boot, VBS, memory integrity) plus Intune/Autopatch for eligible Windows Server. No Defender for Business / Business Premium or MSP-specific packaging was announced. <strong>PORTFOLIO ANGLE:</strong> Two separate implications. First, the Windows endpoint security platform GA is a direct engineering requirement for our EP/EDR agent: confirm our roadmap for moving detection and protection components to the new user-mode APIs, and be ready to answer "are you on the new platform?" in partner and analyst conversations. Second, bundling SIEM into Defender at E5/E7 tiers pressures stand-alone SIEM/MDR pricing upmarket; the SMB gap (nothing new for Business Premium) remains our opening, but expect Microsoft to cascade these agents down-tier over time.</div>
+        <div style="margin-top:10px;font-size:12px;color:#64748b;">Sources: <a href="https://www.microsoft.com/en-us/security/blog/2026/11/17/security-for-the-agentic-era-powered-by-microsoft-perception" target="_blank" style="color:#1a56db;">Microsoft Security blog</a> · <a href="https://blogs.windows.com/windowsexperience/2026/11/17/windows-security-at-ignite-2026-start-secure-protect-what-matters-prepare-for-ai/" target="_blank" style="color:#1a56db;">Windows Experience blog</a> · <a href="https://petri.com/?p=781586" target="_blank" style="color:#1a56db;">Petri</a></div>
+      </div>
+      <div style="padding:16px 18px;background:#fff;border-radius:8px;border-left:4px solid #1a56db;box-shadow:0 1px 3px rgba(0,0,0,0.06);margin-bottom:12px;">
+        <div style="font-weight:600;font-size:14px;color:#1e3a5f;line-height:1.4;margin-bottom:4px;">🆕 SentinelOne named a Visionary Leader in Frost Radar for AI SOC; signs MOU with Singapore's Defence Cyber Command</div>
+        <div style="font-size:12px;color:#64748b;margin-bottom:8px;">🏷 SentinelOne &nbsp;|&nbsp; 📅 November 16 and 19, 2026</div>
+        <div style="font-size:13px;color:#475569;line-height:1.6;">Frost &amp; Sullivan's Frost Radar: AI Security Operations Centers 2026 (60+ companies evaluated, 23 ranked) placed SentinelOne as a Visionary Leader, citing its "Autonomous SOC" stack (Purple AI, AI SIEM and Singularity Data Lake, AI Data Pipelines, Hyperautomation and Wayfinder services). Frost sizes the AI SOC market at about $7.6B in 2026 growing to $18.9B by 2029 (35.5% CAGR). On November 19 SentinelOne signed an MOU with the Defence Cyber Command of Singapore's Digital and Intelligence Service to explore cooperation on threat-intel sharing, research, training and secure AI, highlighting on-prem and air-gapped Singularity deployment. SentinelOne reports fiscal Q3 FY27 results on December 3. <strong>PORTFOLIO ANGLE:</strong> Analyst validation for "AI SOC" is becoming a standard proof point alongside the ADR launch (October 26). Watch the December 3 earnings for SMB/MSP channel commentary and any pricing moves on Purple AI; our MDR messaging should frame AI-assisted triage as included, not an add-on SKU.</div>
+        <div style="margin-top:10px;font-size:12px;color:#64748b;">Sources: <a href="https://finviz.com/news/423200/sentinelone-named-visionary-leader-in-frost-radar-for-ai-soc" target="_blank" style="color:#1a56db;">SentinelOne: Frost Radar (Business Wire via Finviz)</a> · <a href="https://www.sentinelone.com/press/sentinelone-and-singapore-digital-and-intelligence-service-team-up-to-strengthen-cyber-defence-and-advance-secure-ai/" target="_blank" style="color:#1a56db;">SentinelOne: Singapore DIS</a> · <a href="https://finviz.com/news/422106/sentinelone-announces-date-of-fiscal-third-quarter-2027-financial-results-conference-call-and-participation-in-upcoming-investor-conference" target="_blank" style="color:#1a56db;">SentinelOne: Q3 date</a></div>
+      </div>
+    </div>
+    <div id="mdr" style="margin-top:32px;">
+<div style="padding:14px 18px;background:#f8fafc;border-radius:8px;border-left:5px solid #6d28d9;margin-bottom:14px;"><h2 style="margin:0;font-size:17px;color:#1e3a5f;font-weight:700;">🎯 MDR (2 new items)</h2></div>
+      <div style="padding:16px 18px;background:#fff;border-radius:8px;border-left:4px solid #6d28d9;box-shadow:0 1px 3px rgba(0,0,0,0.06);margin-bottom:12px;">
+        <div style="font-weight:600;font-size:14px;color:#1e3a5f;line-height:1.4;margin-bottom:4px;">🆕 Catch-up: Huntress ships an "agentic platform" wave across ITDR, SIEM, EDR and SAT, including Remote Ransomware Attack Disruption (GA November 30)</div>
+        <div style="font-size:12px;color:#64748b;margin-bottom:8px;">🏷 Huntress &nbsp;|&nbsp; 📅 November 5, 2026 (press release; not covered in prior reports); Brute Force Sentry GA November 18</div>
+        <div style="font-size:13px;color:#475569;line-height:1.6;">Huntress announced a batch of platform updates aimed squarely at MSPs and resellers. <strong>Managed ITDR</strong> adds "Adversary Infrastructure" (pushes a Conditional Access block across opted-in Microsoft 365 tenants when hosting/proxy infrastructure is confirmed malicious), suspicious service-principal detection (Entra ID P1+), and a 180-day "Lookback" of login history for newly onboarded tenants. <strong>Managed SIEM</strong> gets Brute Force Sentry (GA November 18). <strong>Managed EDR</strong> gets Remote Ransomware Attack Disruption (GA November 30), targeting encryption launched from an unmanaged device over the network. <strong>Managed SAT</strong> opens Defense Drills and EDR-triggered training to all EDR customers, and Managed ISPM adds an Identity Posture Assessment. Huntress cites about 300,000 businesses, 17M identities and 6M endpoints protected. <strong>PORTFOLIO ANGLE:</strong> This is the closest like-for-like competitor to our MSP portfolio, and it is linking products: EDR detections now trigger SAT training, and ITDR acts across all of a partner's tenants at once. Remote-encryption disruption closes a gap MSPs ask about after ransomware incidents. We should check parity on (1) remote/network-share encryption protection in our EP, (2) cross-tenant automated response for M365 identity threats, and (3) EDR-to-SAT triggered training, which is a natural tie between our EDR and Security Awareness Training.</div>
+        <div style="margin-top:10px;font-size:12px;color:#64748b;">Sources: <a href="https://www.huntress.com/press-release/agentic-platform-innovations-to-beat-adversaries" target="_blank" style="color:#1a56db;">Huntress press release</a></div>
+      </div>
+      <div style="padding:16px 18px;background:#fff;border-radius:8px;border-left:4px solid #6d28d9;box-shadow:0 1px 3px rgba(0,0,0,0.06);margin-bottom:12px;">
+        <div style="font-weight:600;font-size:14px;color:#1e3a5f;line-height:1.4;margin-bottom:4px;">🆕 Catch-up: Sophos launches stand-alone NDR, Firewall v23 and new XGS hardware, with a REST API pitched at MSPs</div>
+        <div style="font-size:12px;color:#64748b;margin-bottom:8px;">🏷 Sophos &nbsp;|&nbsp; 📅 November 4, 2026 (press release); Sophos NDR availability from November 10</div>
+        <div style="font-size:13px;color:#475569;line-height:1.6;">Sophos announced <strong>Sophos Firewall v23</strong> (integration with Sophos AI Defense for visibility and policy on AI-service use, an AI Assistant for drafting firewall rules, a new REST API for IT teams, partners and MSPs, and faster HA failover), four new 1U <strong>XGS</strong> appliances (2380, 3380, 4580, 5580) claiming up to 4x the protected throughput of prior 1U models, a new <strong>Xstream Plus</strong> bundle (Xstream Protection, Workspace Protection licenses, Enhanced Plus Support and longer report retention), and a <strong>stand-alone Sophos NDR</strong> with active inline blocking. Sophos cites its 2026 State of Ransomware data that the firewall alerted before encryption in 61% of incidents. No pricing was disclosed. <strong>PORTFOLIO ANGLE:</strong> Sophos keeps widening the telemetry its MDR service can draw on; stand-alone NDR plus firewall data strengthens its "MDR on any stack" pitch against endpoint-only MDR. For our MDR, decide whether network telemetry (firewall/NDR integrations from common SMB firewalls) is on the roadmap or whether we position DNS-layer visibility as our network signal. The bundle-style Xstream Plus packaging is another example of competitors simplifying SKUs for partners.</div>
+        <div style="margin-top:10px;font-size:12px;color:#64748b;">Sources: <a href="https://www.sophos.com/press/press-releases/2026/11/sophos-helps-organizations-secure-the-ai-era-network" target="_blank" style="color:#1a56db;">Sophos press release</a> · <a href="https://portalinnova.cl/?p=260843" target="_blank" style="color:#1a56db;">Portal Innova (ES)</a></div>
+      </div>
+    </div>
+    <div id="sat" style="margin-top:32px;">
+<div style="padding:14px 18px;background:#f8fafc;border-radius:8px;border-left:5px solid #059669;margin-bottom:14px;"><h2 style="margin:0;font-size:17px;color:#1e3a5f;font-weight:700;">🎓 SAT / HRM (1 new item)</h2></div>
+      <div style="padding:16px 18px;background:#fff;border-radius:8px;border-left:4px solid #059669;box-shadow:0 1px 3px rgba(0,0,0,0.06);margin-bottom:12px;">
+        <div style="font-weight:600;font-size:14px;color:#1e3a5f;line-height:1.4;margin-bottom:4px;">🆕 Living Security releases free HRM Program Planner and a 2027 Security Awareness Calendar</div>
+        <div style="font-size:12px;color:#64748b;margin-bottom:8px;">🏷 Living Security &nbsp;|&nbsp; 📅 November 12, 2026</div>
+        <div style="font-size:13px;color:#475569;line-height:1.6;">Living Security launched a free <strong>Program Planner</strong> that turns its HRM maturity self-assessment (HRM Framework 2.0, five levels: Comply, Observe, Prioritize, Orchestrate, Preempt) into a 12- or 24-month roadmap of playbooks rated by difficulty and technology dependency, plus a free <strong>2027 HRM Calendar</strong> with 12 monthly themes and 36 recommended actions across beginner, intermediate and advanced levels. Access to the planner is gated through a Living Security HRM expert. No MSP or channel angle. <strong>PORTFOLIO ANGLE:</strong> A low-cost demand-generation play in HRM: free maturity tooling that leads into a sales conversation. MSPs need the same thing to sell SAT as an ongoing program rather than a compliance checkbox; a partner-brandable annual awareness calendar and a simple maturity score per client would be a cheap, useful addition to our SAT partner kit.</div>
+        <div style="margin-top:10px;font-size:12px;color:#64748b;">Sources: <a href="https://www.newswire.com/news/living-security-launches-free-hrm-program-planner-and-2027-security-22888499" target="_blank" style="color:#1a56db;">Living Security / Newswire</a></div>
+      </div>
+    </div>
+    <div id="msp" style="margin-top:32px;">
+<div style="padding:14px 18px;background:#f8fafc;border-radius:8px;border-left:5px solid #475569;margin-bottom:14px;"><h2 style="margin:0;font-size:17px;color:#1e3a5f;font-weight:700;">🧰 MSP Platform Context (1 new item)</h2></div>
+      <div style="padding:16px 18px;background:#fff;border-radius:8px;border-left:4px solid #475569;box-shadow:0 1px 3px rgba(0,0,0,0.06);margin-bottom:12px;">
+        <div style="font-weight:600;font-size:14px;color:#1e3a5f;line-height:1.4;margin-bottom:4px;">🆕 Kaseya adds first-party MCP servers for Autotask, Datto RMM and IT Glue, plus a unified Cyber Resilience Portal</div>
+        <div style="font-size:12px;color:#64748b;margin-bottom:8px;">🏷 Kaseya &nbsp;|&nbsp; 📅 November 17, 2026</div>
+        <div style="font-size:13px;color:#475569;line-height:1.6;">Kaseya released first-party <strong>MCP servers</strong> (early access, also on GitHub) for Autotask, Datto RMM and IT Glue so MSPs can connect AI assistants and agents to their PSA, RMM and documentation, along with 17 pre-built "skills" available now. An early-access <strong>Cyber Resilience Portal</strong> unifies BCDR, SaaS, endpoint, Azure and Entra ID backup with a patent-pending Risk Score. Kaseya also claims faster Datto RMM Web Remote and SaaS Protection, says Kaseya Insights is "coming soon" and an Agent Center is planned for 2027. It cites its 2026 State of the MSP report: 48% of MSPs rank AI as clients' top need, but only 13% generate meaningful AI revenue. <strong>PORTFOLIO ANGLE:</strong> MSPs will increasingly expect their security tools to be reachable by AI agents the same way. Exposing our EP/EDR/MDR/DNS consoles through an MCP server (read alerts, isolate a device, pull a report) would keep us inside the MSP's agentic workflow; this also raises the security bar, since an MCP connection to an RMM is a new high-privilege path (see the ScreenConnect and N-central items in this week's threat briefing).</div>
+        <div style="margin-top:10px;font-size:12px;color:#64748b;">Sources: <a href="https://www.kaseya.com/press-release/kaseya-expands-its-agentic-it-management-platform-with-first-party-mcp-servers-pre-built-skills-and-a-unified-cyber-resilience-portal/" target="_blank" style="color:#1a56db;">Kaseya press release</a></div>
+      </div>
+    </div>
+    <div style="margin-top:32px;padding:22px;background:#eff6ff;border-left:4px solid #1a56db;border-radius:8px;">
+      <h3 style="margin:0 0 12px;font-size:14px;color:#1a56db;font-weight:700;">📌 Strategic Context</h3>
+      <p style="margin:0;font-size:13px;color:#475569;line-height:1.6;">This week's theme is consolidation through integration. Microsoft folded SIEM into Defender and orchestrates AI agents across red, blue and green teams; Huntress connected EDR detections to SAT training and identity response across tenants; Kaseya made its MSP stack addressable by AI agents. For an MSP-first portfolio spanning EP, EDR, MDR, DNS and SAT, the competitive risk is less any single feature than rivals telling a "one connected platform" story first. Near-term priorities: confirm Windows endpoint security platform readiness, define cross-product automations (EDR → SAT, DNS → MDR), and scope an agent/MCP interface with strong access controls, given how attackers are exploiting MSP tooling right now.</p>
+    </div>
+  </div>
+
+  <footer style="background:#f8fafc;border-top:1px solid #e2e8f0;padding:20px 32px;text-align:center;font-size:12px;color:#64748b;">
+    Cybersecurity Intel Hub · Internal Use Only · Ferrick Product Management Team<br/>
+    <a href="https://jfer-projects.github.io/cybersec-intel" style="color:#94a3b8;text-decoration:none;">jfer-projects.github.io/cybersec-intel</a>
+  </footer>
+
+</body>
+</html>
