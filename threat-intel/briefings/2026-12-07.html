@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>⚠️ Threat Intelligence Briefing — December 7, 2026</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚠️</text></svg>">
+  <meta name="description" content="Exchange OWA zero-day CVE-2026-145693; Veeam Service Provider Console, N-able and Acronis flaws; Azure APIM and PingIDM exploitation; Microsoft 365 device-code phishing."/>
+  <meta property="og:title" content="Threat Intelligence Briefing — December 7, 2026"/>
+  <meta property="og:description" content="Exchange OWA zero-day CVE-2026-145693; Veeam Service Provider Console, N-able and Acronis flaws; Azure APIM and PingIDM exploitation; Microsoft 365 device-code phishing."/>
+  <meta property="og:url" content="https://jfer-projects.github.io/cybersec-intel/threat-intel/briefings/2026-12-07.html"/>
+  <meta property="og:type" content="article"/>
+  <style>
+    html { scroll-behavior: smooth; }
+    @media print {
+      nav { display: none !important; }
+      body { background: #fff !important; font-size: 12px; }
+      a[href^="http"]:after { content: " (" attr(href) ")"; font-size: 9px; color: #666; }
+    }
+  </style>
+</head>
+<body style="margin:0;padding:0;background:#f1f5f9;
+             font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;">
+
+  <!-- STICKY NAV -->
+  <nav style="position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid #e2e8f0;
+              padding:9px 24px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;
+              box-shadow:0 1px 4px rgba(0,0,0,.06);">
+    <a href="../../index.html" style="background:#0f172a;color:#fff;padding:5px 14px;border-radius:20px;
+       font-size:12px;font-weight:700;text-decoration:none;margin-right:2px;">🏠 Home</a>
+    <a href="../index.html" style="background:#1e3a5f;color:#fff;padding:5px 14px;border-radius:20px;
+       font-size:12px;font-weight:700;text-decoration:none;margin-right:6px;">← All Briefings</a>
+    <a href="#summary" style="background:#f1f5f9;color:#475569;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600;text-decoration:none;">📋 Summary</a><a href="#kev" style="background:#f1f5f9;color:#475569;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600;text-decoration:none;">🔴 Exploited</a><a href="#msp" style="background:#f1f5f9;color:#475569;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600;text-decoration:none;">🧰 MSP Tooling</a><a href="#identity" style="background:#f1f5f9;color:#475569;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600;text-decoration:none;">🔑 Identity & Breaches</a><a href="#tradecraft" style="background:#f1f5f9;color:#475569;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600;text-decoration:none;">🕵️ Tradecraft</a>
+    <span style="flex:1;"></span>
+    <button onclick="window.print()" style="background:#dc2626;color:#fff;border:none;padding:6px 16px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;transition:background 0.15s;">📄 Export to PDF</button>
+  </nav>
+    <div style="background:linear-gradient(135deg,#7f1d1d 0%,#dc2626 100%);padding:32px 36px 28px;color:#fff;">
+    <div style="max-width:820px;margin:0 auto;">
+      <h1 style="margin:0 0 8px;font-size:26px;font-weight:700;letter-spacing:-0.5px;">⚠️ Threat Intelligence Briefing</h1>
+      <div style="font-size:15px;opacity:.85;">December 7, 2026 · November 23 – December 7</div>
+      <div style="margin-top:18px;display:flex;gap:24px;flex-wrap:wrap;"><div style="background:rgba(255,255,255,0.12);border-radius:6px;padding:8px 16px;font-size:13px;">🔴 Unpatched Exchange zero-day</div><div style="background:rgba(255,255,255,0.12);border-radius:6px;padding:8px 16px;font-size:13px;">🎯 Focus: MSP backup and mail tooling, identity persistence</div></div>
+    </div>
+  </div>
+
+  <div style="max-width:860px;margin:0 auto;padding:28px 16px;">
+    <div id="summary" style="background:#fef2f2;border-radius:12px;padding:24px 28px;border-left:5px solid #dc2626;">
+      <h2 style="margin:0 0 16px;font-size:16px;font-weight:700;color:#7f1d1d;">📋 Threat Summary</h2>
+      <p style="margin:0 0 10px;font-size:13px;color:#475569;line-height:1.6;"><strong>Act now:</strong> Microsoft reports active exploitation of an on-prem Exchange OWA flaw (CVE-2026-145693) with no patch yet; confirm the mitigation is applied. Veeam Service Provider Console, used by MSPs, has two August-patched flaws now reported exploited.</p>
+      <p style="margin:0;font-size:13px;color:#475569;line-height:1.6;">Also: N-able Mail Assure and Acronis backup plugin flaws entered KEV; Azure API Management and PingIDM are under attack; a device-code phishing campaign planted rogue Entra devices at 305 organizations.</p>
+    </div>
+    <div id="kev" style="margin-top:32px;">
+      <div style="padding:14px 18px;background:#f8fafc;border-radius:8px;border-left:5px solid #b91c1c;margin-bottom:14px;"><h2 style="margin:0;font-size:17px;color:#1e3a5f;font-weight:700;">🔴 Actively Exploited</h2></div>
+      <div style="padding:16px 18px;background:#fff;border-radius:8px;border-left:4px solid #b91c1c;box-shadow:0 1px 3px rgba(0,0,0,0.06);margin-bottom:12px;">
+        <div style="font-weight:600;font-size:14px;color:#1e3a5f;line-height:1.4;margin-bottom:6px;">🆕 Exchange Server OWA zero-day CVE-2026-145693 (CVSS 9.3), no patch yet</div>
+        <div style="font-size:12px;color:#64748b;margin-bottom:8px;">📅 Disclosed December 6</div><div style="font-size:13px;color:#475569;line-height:1.6;">Cross-site scripting: a crafted email runs JavaScript in the victim’s authenticated OWA session. Affects Exchange Server Subscription Edition at all update levels; 2016 and 2019 are considered vulnerable and are out of support. Exchange Online is not affected. The Emergency Mitigation Service applies the CVE-2026-42897 mitigation to servers on June 2026 or later updates; otherwise run <code>EOMT.ps1 -CVE "CVE-2026-42897"</code>. Check status with <code>Get-ExchangeServer | Format-List Name,MitigationsApplied,MitigationsBlocked</code>. <strong>PORTFOLIO IMPACT:</strong> Send a partner advisory today; check for blocked mitigations and plan migration for unsupported servers.</div><div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;"><span style="background:#f1f5f9;color:#475569;font-size:11px;font-weight:600;padding:3px 9px;border-radius:12px;">🔴 Exploited</span><span style="background:#f1f5f9;color:#475569;font-size:11px;font-weight:600;padding:3px 9px;border-radius:12px;">🟡 Mitigation only</span></div>
+        <div style="margin-top:10px;font-size:12px;color:#64748b;">Sources: <a href="https://securityaffairs.com/204856/security/microsoft-warns-of-actively-exploited-exchange-server-zero-day-vulnerability.html" target="_blank" style="color:#1a56db;">Security Affairs</a> · <a href="https://blog.netizen.net/2026/12/07/netizen-monday-security-brief-12-7-2026/" target="_blank" style="color:#1a56db;">Netizen</a></div>
+      </div>
+      <div style="padding:16px 18px;background:#fff;border-radius:8px;border-left:4px solid #b91c1c;box-shadow:0 1px 3px rgba(0,0,0,0.06);margin-bottom:12px;">
+        <div style="font-weight:600;font-size:14px;color:#1e3a5f;line-height:1.4;margin-bottom:6px;">🆕 Azure API Management (CVE-2026-139934) and PingIDM (CVE-2026-80325/80326) added to KEV</div>
+        <div style="font-size:12px;color:#64748b;margin-bottom:8px;">📅 December 4</div><div style="font-size:13px;color:#475569;line-height:1.6;">The APIM flaw (CVSS 9.8, Classic tier only) allows unauthenticated administrative actions including secrets access; Norway’s security authority reports energy companies were targeted. Microsoft fixed it service-side on November 19, but exposed credentials stay valid, so rotate APIM and referenced Key Vault secrets. The two PingIDM flaws (CVSS 9.3) allow script execution and privilege escalation. Also added November 30: Rejetto HFS CVE-2026-61500 and TYPO3 CVE-2026-125160. <strong>PORTFOLIO IMPACT:</strong> Mostly mid-market exposure; the key partner message is “fixed by the vendor” does not mean secrets are safe.</div><div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;"><span style="background:#f1f5f9;color:#475569;font-size:11px;font-weight:600;padding:3px 9px;border-radius:12px;">🔴 Exploited (KEV)</span><span style="background:#f1f5f9;color:#475569;font-size:11px;font-weight:600;padding:3px 9px;border-radius:12px;">🟢 Fix available</span></div>
+        <div style="margin-top:10px;font-size:12px;color:#64748b;">Sources: <a href="https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html" target="_blank" style="color:#1a56db;">The Hacker News</a> · <a href="https://dev.to/devaland/actively-exploited-this-week-6-new-cisa-kev-entries-30-november-to-6-december-2026-4788" target="_blank" style="color:#1a56db;">KEV week list</a></div>
+      </div>
+      <div style="padding:16px 18px;background:#fff;border-radius:8px;border-left:4px solid #b91c1c;box-shadow:0 1px 3px rgba(0,0,0,0.06);margin-bottom:12px;">
+        <div style="font-weight:600;font-size:14px;color:#1e3a5f;line-height:1.4;margin-bottom:6px;">🆕 Second critical vCenter auth bypass, CVE-2026-123903 (CVSS 9.8): public PoC</div>
+        <div style="font-size:12px;color:#64748b;margin-bottom:8px;">📅 November 24</div><div style="font-size:13px;color:#475569;line-height:1.6;">Distinct from the exploited CVE-2026-123890 covered last time. Rapid7 knew of no in-the-wild exploitation at publication but validated a public proof of concept. Fixed in vCenter 8.0 U3m (hosts already updated for 123890 need no further vCenter update), VCF 9.1.2, 9.0.2.0300 and 5.2.5; no workaround. <strong>PORTFOLIO IMPACT:</strong> Verify the build level on client vCenters.</div><div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;"><span style="background:#f1f5f9;color:#475569;font-size:11px;font-weight:600;padding:3px 9px;border-radius:12px;">🟡 PoC public</span><span style="background:#f1f5f9;color:#475569;font-size:11px;font-weight:600;padding:3px 9px;border-radius:12px;">🟢 Patch available</span></div>
+        <div style="margin-top:10px;font-size:12px;color:#64748b;">Sources: <a href="https://rapid7.com/blog/post/etr-cve-2026-123903-critical-vmware-directory-service-authentication-bypass-affects-vcenter" target="_blank" style="color:#1a56db;">Rapid7</a></div>
+      </div>
+    </div>
+    <div id="msp" style="margin-top:32px;">
+      <div style="padding:14px 18px;background:#f8fafc;border-radius:8px;border-left:5px solid #b91c1c;margin-bottom:14px;"><h2 style="margin:0;font-size:17px;color:#1e3a5f;font-weight:700;">🧰 MSP Tooling Under Attack</h2></div>
+      <div style="padding:16px 18px;background:#fff;border-radius:8px;border-left:4px solid #b91c1c;box-shadow:0 1px 3px rgba(0,0,0,0.06);margin-bottom:12px;">
+        <div style="font-weight:600;font-size:14px;color:#1e3a5f;line-height:1.4;margin-bottom:6px;">🆕 Veeam Service Provider Console flaws exploited (CVE-2026-58072, CVE-2026-58073)</div>
+        <div style="font-size:12px;color:#64748b;margin-bottom:8px;">📅 Reported week of November 30</div><div style="font-size:13px;color:#475569;line-height:1.6;">One lets a low-privileged user write files and reach remote code execution; the other lets an unauthenticated attacker impersonate a managed agent and obtain its credentials. Affects 9.2.1.33875 and earlier version 9 builds; fixed in <strong>9.3.0.35057</strong> (patched in August). The Canadian Centre for Cyber Security reports exploitation, citing open-source reporting. <strong>PORTFOLIO IMPACT:</strong> This is an MSP multi-tenant console; partners should upgrade and review agent credentials.</div><div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;"><span style="background:#f1f5f9;color:#475569;font-size:11px;font-weight:600;padding:3px 9px;border-radius:12px;">🔴 Exploited</span><span style="background:#f1f5f9;color:#475569;font-size:11px;font-weight:600;padding:3px 9px;border-radius:12px;">🟢 Patch available</span></div>
+        <div style="margin-top:10px;font-size:12px;color:#64748b;">Sources: <a href="https://www.bleepingcomputer.com/news/security/hackers-now-exploiting-critical-veeam-flaws-patched-in-august/" target="_blank" style="color:#1a56db;">BleepingComputer</a></div>
+      </div>
+      <div style="padding:16px 18px;background:#fff;border-radius:8px;border-left:4px solid #b91c1c;box-shadow:0 1px 3px rgba(0,0,0,0.06);margin-bottom:12px;">
+        <div style="font-weight:600;font-size:14px;color:#1e3a5f;line-height:1.4;margin-bottom:6px;">🆕 N-able: Mail Assure SSRF in KEV (CVE-2026-134624); new N-central root escalation (CVE-2026-125958)</div>
+        <div style="font-size:12px;color:#64748b;margin-bottom:8px;">📅 November 23 – December 2</div><div style="font-size:13px;color:#475569;line-height:1.6;">Attackers hit an N-able-hosted Mail Assure/SpamExperts server and likely accessed credentials stored there; portal and API access was down November 16–21, mail flow continued. The SSRF (CVSS 9.3) is fixed in build 20261121.1943. Separately, Rapid7 disclosed an N-central unsigned-upgrade-package flaw (CVSS 7.5, requires admin) that chains with older bugs on unpatched appliances; N-able says the fix ships in 2026.4 HF5. <strong>PORTFOLIO IMPACT:</strong> Rotate Mail Assure API credentials, restrict N-central admin access and watch for HF5.</div><div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;"><span style="background:#f1f5f9;color:#475569;font-size:11px;font-weight:600;padding:3px 9px;border-radius:12px;">🔴 Mail Assure exploited</span><span style="background:#f1f5f9;color:#475569;font-size:11px;font-weight:600;padding:3px 9px;border-radius:12px;">🟡 N-central fix per HF5</span></div>
+        <div style="margin-top:10px;font-size:12px;color:#64748b;">Sources: <a href="https://securityweek.com/n-able-patches-critical-flaw-disclosed-after-mail-assure-cyberattack" target="_blank" style="color:#1a56db;">SecurityWeek</a> · <a href="https://therecord.media/cisa-nable-cybersecurity-bug" target="_blank" style="color:#1a56db;">The Record</a> · <a href="https://rapid7.com/blog/post/ve-cve-2026-125958-n-able-n-central-privilege-escalation-via-unsigned-upgrade-packages" target="_blank" style="color:#1a56db;">Rapid7</a></div>
+      </div>
+      <div style="padding:16px 18px;background:#fff;border-radius:8px;border-left:4px solid #b91c1c;box-shadow:0 1px 3px rgba(0,0,0,0.06);margin-bottom:12px;">
+        <div style="font-weight:600;font-size:14px;color:#1e3a5f;line-height:1.4;margin-bottom:6px;">🆕 Acronis Backup plugins for cPanel/WHM and Plesk (CVE-2026-87887) added to KEV</div>
+        <div style="font-size:12px;color:#64748b;margin-bottom:8px;">📅 December 3</div><div style="font-size:13px;color:#475569;line-height:1.6;">Authorization flaw (CVSS 7.5). Affects cPanel/WHM plugin builds before 1.9.3.1031 and the Plesk Linux extension before 1.8.12.659. The vendor confirmed limited, targeted attacks on cPanel/WHM deployments. Secondary reporting is inconsistent on fixed builds, so follow Acronis advisory SEC-12645. <strong>PORTFOLIO IMPACT:</strong> Hosting-oriented partners should check protection plans for unexpected changes and unknown pre/post-backup commands.</div><div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;"><span style="background:#f1f5f9;color:#475569;font-size:11px;font-weight:600;padding:3px 9px;border-radius:12px;">🔴 Exploited (KEV)</span><span style="background:#f1f5f9;color:#475569;font-size:11px;font-weight:600;padding:3px 9px;border-radius:12px;">⚪ Verify fix version</span></div>
+        <div style="margin-top:10px;font-size:12px;color:#64748b;">Sources: <a href="https://securityaffairs.com/204669/hacking/u-s-cisa-adds-acronis-backup-flaw-to-its-known-exploited-vulnerabilities-catalog.html" target="_blank" style="color:#1a56db;">Security Affairs</a></div>
+      </div>
+    </div>
+    <div id="identity" style="margin-top:32px;">
+      <div style="padding:14px 18px;background:#f8fafc;border-radius:8px;border-left:5px solid #c2410c;margin-bottom:14px;"><h2 style="margin:0;font-size:17px;color:#1e3a5f;font-weight:700;">🔑 Identity Attacks & Breaches</h2></div>
+      <div style="padding:16px 18px;background:#fff;border-radius:8px;border-left:4px solid #c2410c;box-shadow:0 1px 3px rgba(0,0,0,0.06);margin-bottom:12px;">
+        <div style="font-weight:600;font-size:14px;color:#1e3a5f;line-height:1.4;margin-bottom:6px;">🆕 Device-code phishing plants rogue Entra ID devices at 305 organizations</div>
+        <div style="font-size:12px;color:#64748b;margin-bottom:8px;">📅 November activity</div><div style="font-size:13px;color:#475569;line-height:1.6;">Huntress counted 468 device registrations across 326 identities. Victims enter an attacker’s code on Microsoft’s real sign-in page; the attacker registers a device and gets a Primary Refresh Token that can survive a password reset. Look for device names “MH-” plus 16 hex characters and Windows build 10.0.19041.928. Remediate in order: delete rogue devices, revoke sessions, reset credentials. Block device-code flow with Conditional Access where not needed. <strong>PORTFOLIO IMPACT:</strong> Add an MDR/ITDR hunt and a SAT lesson on unsolicited device codes; DNS blocking alone will not stop a real Microsoft sign-in page.</div><div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;"><span style="background:#f1f5f9;color:#475569;font-size:11px;font-weight:600;padding:3px 9px;border-radius:12px;">🔴 Active campaign</span></div>
+        <div style="margin-top:10px;font-size:12px;color:#64748b;">Sources: <a href="https://bleepingcomputer.com/news/security/device-code-phishing-campaign-plants-rogue-devices-in-305-entra-tenants" target="_blank" style="color:#1a56db;">BleepingComputer</a></div>
+      </div>
+      <div style="padding:16px 18px;background:#fff;border-radius:8px;border-left:4px solid #c2410c;box-shadow:0 1px 3px rgba(0,0,0,0.06);margin-bottom:12px;">
+        <div style="font-weight:600;font-size:14px;color:#1e3a5f;line-height:1.4;margin-bottom:6px;">🆕 1Password backend breach via employee GitHub account; DoorDash reports AI-assisted breach</div>
+        <div style="font-size:12px;color:#64748b;margin-bottom:8px;">📅 November 26 and December 3</div><div style="font-size:13px;color:#475569;line-height:1.6;">1Password says an attacker copied a subset of customer account records (names, emails, IDs), some invitation and recovery tokens and private source code; vault contents and keys were not accessed. DoorDash says automated AI tools were used to take names, contact details and delivery locations; it did not name the tools or the weakness. <strong>PORTFOLIO IMPACT:</strong> Expect targeted phishing using the exposed contact data; prioritise lookalike domains in BrightCloud and DNS filtering.</div><div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;"><span style="background:#f1f5f9;color:#475569;font-size:11px;font-weight:600;padding:3px 9px;border-radius:12px;">🟡 Details evolving</span></div>
+        <div style="margin-top:10px;font-size:12px;color:#64748b;">Sources: <a href="https://helpnetsecurity.com/2026/11/26/1password-breach-github-customer-records/" target="_blank" style="color:#1a56db;">Help Net Security</a> · <a href="https://1password.com/blog/update-on-nov-2026-security-incident" target="_blank" style="color:#1a56db;">1Password</a> · <a href="https://blog.netizen.net/2026/12/07/netizen-monday-security-brief-12-7-2026/" target="_blank" style="color:#1a56db;">Netizen</a></div>
+      </div>
+    </div>
+    <div id="tradecraft" style="margin-top:32px;">
+      <div style="padding:14px 18px;background:#f8fafc;border-radius:8px;border-left:5px solid #6d28d9;margin-bottom:14px;"><h2 style="margin:0;font-size:17px;color:#1e3a5f;font-weight:700;">🕵️ Attacker Tradecraft</h2></div>
+      <div style="padding:16px 18px;background:#fff;border-radius:8px;border-left:4px solid #6d28d9;box-shadow:0 1px 3px rgba(0,0,0,0.06);margin-bottom:12px;">
+        <div style="font-weight:600;font-size:14px;color:#1e3a5f;line-height:1.4;margin-bottom:6px;">🆕 Hyadina: ransomware tool bundling 61 drivers to disable endpoint security; autonomous AI agents in Swiss attacks</div>
+        <div style="font-size:12px;color:#64748b;margin-bottom:8px;">📅 Check Point report, November 30</div><div style="font-size:13px;color:#475569;line-height:1.6;">Check Point describes Hyadina being combined with credential theft and persistence before encrypting VM disks on ESXi. The same report notes five AI-assisted attacks on Swiss organizations, four successful, using autonomous agents. <strong>PORTFOLIO IMPACT:</strong> Confirm our EP/EDR tamper protection and vulnerable-driver blocking cover the Hyadina driver set, and ensure BrightCloud ingests related indicators.</div><div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;"><span style="background:#f1f5f9;color:#475569;font-size:11px;font-weight:600;padding:3px 9px;border-radius:12px;">🟠 Ransomware</span><span style="background:#f1f5f9;color:#475569;font-size:11px;font-weight:600;padding:3px 9px;border-radius:12px;">⚪ Single source</span></div>
+        <div style="margin-top:10px;font-size:12px;color:#64748b;">Sources: <a href="https://research.checkpoint.com/2026/30th-november-threat-intelligence-report/" target="_blank" style="color:#1a56db;">Check Point Research</a></div>
+      </div>
+    </div>
+    <div style="margin-top:32px;padding:22px;background:#fef2f2;border-left:4px solid #dc2626;border-radius:8px;">
+      <h3 style="margin:0 0 12px;font-size:14px;color:#dc2626;font-weight:700;">📌 Strategic Context</h3>
+      <p style="margin:0;font-size:13px;color:#475569;line-height:1.6;">Attackers continue to target the tools MSPs run (backup consoles, mail filtering, RMM) and identity persistence that outlasts a password reset. Priorities: Exchange mitigation, Veeam console upgrades, rogue-device hunts, and driver-based EDR-killer coverage. Verify against vendor advisories before external use.</p>
+    </div>
+  </div>
+
+  <footer style="background:#f8fafc;border-top:1px solid #e2e8f0;padding:20px 32px;text-align:center;font-size:12px;color:#64748b;">
+    Cybersecurity Intel Hub · Internal Use Only · Ferrick Product Management Team<br/>
+    <a href="https://jfer-projects.github.io/cybersec-intel" style="color:#94a3b8;text-decoration:none;">jfer-projects.github.io/cybersec-intel</a>
+  </footer>
+
+</body>
+</html>
