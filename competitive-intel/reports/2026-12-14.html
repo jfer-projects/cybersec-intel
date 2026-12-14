@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>🔐 Competitive Intel — Monday, December 14, 2026</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>">
+  <meta name="description" content="CrowdStrike folds SGNL into Falcon; Blackpoint adds shadow-AI app control for MSPs; Arctic Wolf fastest-growing MDR per IDC; KnowBe4 100 integrations; Hoxhunt Secure Behavior Report."/>
+  <meta property="og:title" content="Competitive Intel — December 14, 2026"/>
+  <meta property="og:description" content="CrowdStrike folds SGNL into Falcon; Blackpoint adds shadow-AI app control for MSPs; Arctic Wolf fastest-growing MDR per IDC; KnowBe4 100 integrations; Hoxhunt Secure Behavior Report."/>
+  <meta property="og:url" content="https://jfer-projects.github.io/cybersec-intel/competitive-intel/reports/2026-12-14.html"/>
+  <meta property="og:type" content="article"/>
+  <style>
+    html { scroll-behavior: smooth; }
+    @media print {
+      nav { display: none !important; }
+      body { background: #fff !important; font-size: 12px; }
+      a[href^="http"]:after { content: " (" attr(href) ")"; font-size: 9px; color: #666; }
+    }
+  </style>
+</head>
+<body style="margin:0;padding:0;background:#f1f5f9;
+             font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;">
+
+  <!-- STICKY NAV -->
+  <nav style="position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid #e2e8f0;
+              padding:9px 24px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;
+              box-shadow:0 1px 4px rgba(0,0,0,.06);">
+    <a href="../../index.html" style="background:#0f172a;color:#fff;padding:5px 14px;border-radius:20px;
+       font-size:12px;font-weight:700;text-decoration:none;margin-right:2px;">🏠 Home</a>
+    <a href="../index.html" style="background:#1e3a5f;color:#fff;padding:5px 14px;border-radius:20px;
+       font-size:12px;font-weight:700;text-decoration:none;margin-right:6px;">← All Reports</a>
+    <a href="#takeaways" style="background:#f1f5f9;color:#475569;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600;text-decoration:none;">⚡ Takeaways</a><a href="#ep" style="background:#f1f5f9;color:#475569;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600;text-decoration:none;">🛡️🔍 EP / EDR</a><a href="#mdr" style="background:#f1f5f9;color:#475569;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600;text-decoration:none;">🎯 MDR</a><a href="#sat" style="background:#f1f5f9;color:#475569;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:600;text-decoration:none;">🎓 SAT / HRM</a>
+    <span style="flex:1;"></span>
+    <button onclick="window.print()" style="background:#1a56db;color:#fff;border:none;padding:6px 16px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;transition:background 0.15s;">📄 Export to PDF</button>
+  </nav>
+
+
+  <!-- HEADER -->
+  <div style="background:linear-gradient(135deg,#0f2849 0%,#1a56db 100%);padding:32px 36px 28px;color:#fff;">
+    <div style="max-width:820px;margin:0 auto;">
+      <h1 style="margin:0 0 8px;font-size:26px;font-weight:700;letter-spacing:-0.5px;">🔐 Competitive Intelligence Report</h1>
+      <div style="font-size:15px;opacity:.85;">Monday, December 14, 2026</div>
+      <div style="margin-top:18px;display:flex;gap:24px;flex-wrap:wrap;"><div style="background:rgba(255,255,255,0.12);border-radius:6px;padding:8px 16px;font-size:13px;">📰 <strong>5</strong> new items</div><div style="background:rgba(255,255,255,0.12);border-radius:6px;padding:8px 16px;font-size:13px;">📅 Covers December 7 – December 14</div><div style="background:rgba(255,255,255,0.12);border-radius:6px;padding:8px 16px;font-size:13px;">🔍 Focus: Prevention controls and AI governance move into MSP stacks</div></div>
+    </div>
+  </div>
+  <div style="max-width:860px;margin:0 auto;padding:28px 16px;">
+    <div id="takeaways" style="background:#fff;border-radius:12px;padding:24px 28px;border-left:5px solid #1a56db;box-shadow:0 1px 3px rgba(0,0,0,0.06);">
+      <h2 style="margin:0 0 14px;font-size:16px;font-weight:700;color:#1e3a5f;">⚡ This Week’s Key Takeaways</h2>
+      <p style="margin:0 0 10px;font-size:13px;color:#475569;line-height:1.6;">🧭 <strong>Blackpoint added an “AI Tools” category to its SOC-curated Application Control</strong>, so MSPs can monitor or block desktop AI apps per client. IMPACT: a week after Huntress’s RMM Guard, a second MSP-native MDR vendor sells managed app control; shadow AI is the new hook.</p>
+      <p style="margin:0 0 10px;font-size:13px;color:#475569;line-height:1.6;">🐺 <strong>IDC ranks Arctic Wolf the fastest-growing top-10 MDR vendor in 2025 (+50.9% vs. a market growing 24.3%)</strong>, crediting the Cylance endpoint acquisition. IMPACT: owning the endpoint agent is being rewarded in MDR share; Arctic Wolf is also adding advisory services (post-quantum review) to its MDR package.</p>
+      <p style="margin:0 0 10px;font-size:13px;color:#475569;line-height:1.6;">🔗 <strong>KnowBe4 reached 100 integrations feeding a real-time user Risk Score</strong>, including a Netskope link that tightens access for high-risk users. IMPACT: SAT is turning into a risk signal that other controls act on; our EDR/DNS/SAT loop needs the same story.</p>
+      <p style="margin:0;font-size:12px;color:#64748b;line-height:1.6;">Portfolio: no new public information on the Securonix–OpenText deal since last week · DNS protection: no verifiable new competitor moves found; reminder that Cisco’s last order date for Umbrella DNS/SIG is January 31, 2027 (reported September 21), about seven weeks away · The NemesIIS IIS crisis and other exploited flaws are in this week’s threat briefing.</p>
+    </div>
+    <div id="ep" style="margin-top:32px;">
+      <div style="padding:14px 18px;background:#f8fafc;border-radius:8px;border-left:5px solid #1a56db;margin-bottom:14px;"><h2 style="margin:0;font-size:17px;color:#1e3a5f;font-weight:700;">🛡️ Endpoint Protection / 🔍 EDR (2 new items)</h2></div>
+      <div style="padding:16px 18px;background:#fff;border-radius:8px;border-left:4px solid #1a56db;box-shadow:0 1px 3px rgba(0,0,0,0.06);margin-bottom:12px;">
+        <div style="font-weight:600;font-size:14px;color:#1e3a5f;line-height:1.4;margin-bottom:6px;">🆕 CrowdStrike integrates SGNL continuous authorization into Falcon; Agentic Identity Provider coming</div>
+        <div style="font-size:12px;color:#64748b;margin-bottom:8px;">🏷 CrowdStrike &nbsp;|&nbsp; 📅 December 7, 2026</div><div style="font-size:13px;color:#475569;line-height:1.6;">Announced at the Gartner IAM Summit: SGNL’s continuous access engine (acquired earlier in 2026) now runs inside Falcon Next-Gen Identity Security, combining business context (role, ticketing, workflow state) with endpoint, identity and threat signals to grant, adjust or revoke access in real time. <strong>Falcon Privileged Access</strong> extends just-in-time access to cloud infrastructure and SaaS apps such as Salesforce and GitHub (GA planned mid-December 2026). An <strong>Agentic Identity Provider</strong> that gives AI agents short-lived, task-specific credentials is planned for late January 2027. FalconID adds passkeys over OIDC and Bluetooth proximity login. No SMB or MSP mention. <strong>PORTFOLIO ANGLE:</strong> Enterprise-focused, but it extends the “endpoint vendor owns identity” story behind the pending Zscaler deal. Our SMB counter remains MDR with identity (M365) response, not a full access-control platform.</div>
+        <div style="margin-top:10px;font-size:12px;color:#64748b;">Sources: <a href="https://www.crowdstrike.com/en-us/blog/crowdstrike-integrates-sgnl-into-falcon/" target="_blank" style="color:#1a56db;">CrowdStrike blog</a></div>
+      </div>
+      <div style="padding:16px 18px;background:#fff;border-radius:8px;border-left:4px solid #1a56db;box-shadow:0 1px 3px rgba(0,0,0,0.06);margin-bottom:12px;">
+        <div style="font-weight:600;font-size:14px;color:#1e3a5f;line-height:1.4;margin-bottom:6px;">🆕 Blackpoint expands Application Control with an “AI Tools” category for shadow AI</div>
+        <div style="font-size:12px;color:#64748b;margin-bottom:8px;">🏷 Blackpoint Cyber &nbsp;|&nbsp; 📅 December 9, 2026</div><div style="font-size:13px;color:#475569;line-height:1.6;">CompassOne Application Control now lets MSPs monitor or block common desktop AI apps (the release names ChatGPT and Claude), with per-client policies and a monitor-first mode before restricting. Existing SOC-curated block rules cover commonly abused software such as RMM and admin tools, plus categories mapped to command and control, credential access, lateral movement and ransomware operator tooling, managed globally or per tenant. No pricing or availability details. <strong>PORTFOLIO ANGLE:</strong> Together with Huntress Managed ESPM (last week), MSP-native MDR vendors are bundling prevention controls with detection. Check whether our EP/EDR can offer SOC-curated RMM/AI app blocking, and whether DNS protection can supply AI-category visibility (which AI services clients use) as a low-friction first step.</div>
+        <div style="margin-top:10px;font-size:12px;color:#64748b;">Sources: <a href="https://www.cybersecuritydive.com/press-release/20261209-blackpoint-cyber-expands-application-control-to-help-msps-rein-in-shadow-ai/" target="_blank" style="color:#1a56db;">Blackpoint release (Cybersecurity Dive)</a></div>
+      </div>
+    </div>
+    <div id="mdr" style="margin-top:32px;">
+      <div style="padding:14px 18px;background:#f8fafc;border-radius:8px;border-left:5px solid #0d9488;margin-bottom:14px;"><h2 style="margin:0;font-size:17px;color:#1e3a5f;font-weight:700;">🎯 MDR (1 new item)</h2></div>
+      <div style="padding:16px 18px;background:#fff;border-radius:8px;border-left:4px solid #0d9488;box-shadow:0 1px 3px rgba(0,0,0,0.06);margin-bottom:12px;">
+        <div style="font-weight:600;font-size:14px;color:#1e3a5f;line-height:1.4;margin-bottom:6px;">🆕 Arctic Wolf: IDC’s fastest-growing top-10 MDR vendor in 2025; adds post-quantum review to Aurora MDR</div>
+        <div style="font-size:12px;color:#64748b;margin-bottom:8px;">🏷 Arctic Wolf &nbsp;|&nbsp; 📅 December 8–9, 2026</div><div style="font-size:13px;color:#475569;line-height:1.6;">IDC’s <em>Worldwide MDR Services Market Shares, 2025</em> puts Arctic Wolf’s 2025 growth at <strong>50.9%</strong>, versus 24.3% for a market IDC sizes at more than $25B; IDC credits the early-2025 Cylance acquisition that became Aurora Endpoint Security. On December 9 Arctic Wolf added a <strong>Quantum Computing Preparedness Review</strong> for Aurora MDR customers, led by their Concierge Security Team (cryptography inventory, FIPS 203/204/205, migration roadmap); pricing was not stated. A third-party pricing review also reports Aurora Adaptive Threat Protection (in beta when we covered it October 26) became generally available December 2; we have not found an Arctic Wolf release confirming that. <strong>PORTFOLIO ANGLE:</strong> Arctic Wolf is pairing its own endpoint agent with high-touch services, and chasing smaller MSPs via MDR Connect. Our contrast is purpose-built multi-tenant MSP delivery; growth claims are vendor-reported from IDC data.</div>
+        <div style="margin-top:10px;font-size:12px;color:#64748b;">Sources: <a href="https://arcticwolf.com/resources/press-releases/leading-analyst-firm-ranks-arctic-wolf-as-the-fastest-growing-vendor-in-managed-detection-and-response-worldwide-in-2025" target="_blank" style="color:#1a56db;">Arctic Wolf release</a> · <a href="https://itdaily.com/news/security/arctic-wolf-review-post-quantum-cryptography" target="_blank" style="color:#1a56db;">ITdaily (quantum review)</a> · <a href="https://shattered.io/managed-detection-and-response-services-1-public-price-5-quote-only/" target="_blank" style="color:#1a56db;">Shattered (ATP GA, third-party)</a></div>
+      </div>
+    </div>
+    <div id="sat" style="margin-top:32px;">
+      <div style="padding:14px 18px;background:#f8fafc;border-radius:8px;border-left:5px solid #d97706;margin-bottom:14px;"><h2 style="margin:0;font-size:17px;color:#1e3a5f;font-weight:700;">🎓 SAT / HRM (2 new items)</h2></div>
+      <div style="padding:16px 18px;background:#fff;border-radius:8px;border-left:4px solid #d97706;box-shadow:0 1px 3px rgba(0,0,0,0.06);margin-bottom:12px;">
+        <div style="font-weight:600;font-size:14px;color:#1e3a5f;line-height:1.4;margin-bottom:6px;">🆕 KnowBe4 reaches 100 integrations feeding a real-time Risk Score</div>
+        <div style="font-size:12px;color:#64748b;margin-bottom:8px;">🏷 KnowBe4 &nbsp;|&nbsp; 📅 December 9, 2026</div><div style="font-size:13px;color:#475569;line-height:1.6;">100 integrations across 93 partner vendors in 11 categories, including identity, email, web and endpoint security, SOAR, threat intelligence and an MSP/MSSP category; named partners include CrowdStrike, Microsoft, Cisco, Zscaler and Netskope. Each user’s score draws on 316 indicators. The newest, <strong>Netskope Risk Exchange</strong>, sends scores to Netskope so teams can require extra authentication, restrict high-risk apps or isolate risky users. KnowBe4 cites about 1M API calls a month (vendor data). No pricing changes. <strong>PORTFOLIO ANGLE:</strong> Human risk is becoming a signal that other controls act on. A simple version for MSPs: SAT risk tiers that tighten DNS filtering policy or raise MDR alert priority for high-risk users.</div>
+        <div style="margin-top:10px;font-size:12px;color:#64748b;">Sources: <a href="https://www.knowbe4.com/press/knowbe4-reaches-100-integrations-milestone-delivering-real-time-risk-score" target="_blank" style="color:#1a56db;">KnowBe4 release</a></div>
+      </div>
+      <div style="padding:16px 18px;background:#fff;border-radius:8px;border-left:4px solid #d97706;box-shadow:0 1px 3px rgba(0,0,0,0.06);margin-bottom:12px;">
+        <div style="font-weight:600;font-size:14px;color:#1e3a5f;line-height:1.4;margin-bottom:6px;">🆕 Hoxhunt Secure Behavior Report: AI-polished, callback and event-timed lures surge</div>
+        <div style="font-size:12px;color:#64748b;margin-bottom:8px;">🏷 Hoxhunt &nbsp;|&nbsp; 📅 December 10, 2026</div><div style="font-size:13px;color:#475569;line-height:1.6;">Based on threat reports from 6 million users. In September, phishing that evaded email filters rose 33%, voicemail callback phishing rose 168% (about 88% US, mostly fake Comcast Business voicemail notices), and AI-polished lures impersonating news outlets drove a 92% rise in commercial-deception lures. US tax lures rose 400% through filing season; recruitment lures rose 43% in October. Lures tied to events or deadlines were 42% more likely to be clicked in simulations. All figures are vendor data. <strong>PORTFOLIO ANGLE:</strong> Useful content signals for our SAT library: callback/vishing and seasonal lures (year-end, tax season starting January) should be in Q1 campaigns. Callback phishing moves to the phone, so DNS blocking helps less there; training carries more of the load.</div>
+        <div style="margin-top:10px;font-size:12px;color:#64748b;">Sources: <a href="https://prnewswire.com/news-releases/threat-reports-from-6-million-hoxhunt-users-reveal-a-surge-in-ai-polished-phishing-voicemail-callback-and-event-timed-lures-302962853.html" target="_blank" style="color:#1a56db;">Hoxhunt release (PR Newswire)</a></div>
+      </div>
+    </div>
+    <div style="margin-top:32px;padding:22px;background:#eff6ff;border-left:4px solid #1a56db;border-radius:8px;">
+      <h3 style="margin:0 0 12px;font-size:14px;color:#1a56db;font-weight:700;">📌 Strategic Context</h3>
+      <p style="margin:0;font-size:13px;color:#475569;line-height:1.6;">Two threads this week. First, MSP-native MDR vendors (Huntress, now Blackpoint) are selling SOC-managed prevention: RMM and AI-app blocking alongside detection. Second, platforms are turning signals into actions across products (CrowdStrike identity, KnowBe4 risk scores into Netskope). Our near-term questions: can we offer managed application control on our EP/EDR, can DNS give MSPs visibility into AI use, and can SAT risk feed DNS and MDR policy? Vendor statistics above are self-reported.</p>
+    </div>
+  </div>
+
+  <footer style="background:#f8fafc;border-top:1px solid #e2e8f0;padding:20px 32px;text-align:center;font-size:12px;color:#64748b;">
+    Cybersecurity Intel Hub · Internal Use Only · Ferrick Product Management Team<br/>
+    <a href="https://jfer-projects.github.io/cybersec-intel" style="color:#94a3b8;text-decoration:none;">jfer-projects.github.io/cybersec-intel</a>
+  </footer>
+
+</body>
+</html>
